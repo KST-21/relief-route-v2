@@ -2,8 +2,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { compareStrategies } from "@/algorithms/allocation";
-import { ComparisonTable } from "@/components/reports/comparison-table";
-import { TradeOffs } from "@/components/reports/trade-offs";
+import { ComparisonTable } from "@/components/simulation/comparison-table";
+import { TradeOffs } from "@/components/simulation/trade-offs";
 import { ProcessingOrder } from "@/components/simulation/processing-order";
 import { demoAllocationInput } from "../fixtures/demo-input";
 

@@ -1,6 +1,6 @@
 import { StatusBadge, UrgencyBadge } from "@/components/shared/badges";
 import { ProcessingOrder } from "@/components/simulation/processing-order";
-import { ShelterOutcomeChart } from "@/components/reports/report-charts";
+import { ShelterOutcomeChart } from "@/components/simulation/report-charts";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { RunReport } from "@/services/simulation.service";
 import { formatNumber, formatPercent } from "@/lib/utils/format";
@@ -8,7 +8,7 @@ import { formatNumber, formatPercent } from "@/lib/utils/format";
 type ReportStrategy = RunReport["strategies"][number];
 
 /** Full breakdown of one strategy: order, per-shelter, per-resource. */
-export function StrategyDetail({ strategy }: { strategy: ReportStrategy }) {
+export const StrategyDetail = ({ strategy }: { strategy: ReportStrategy }) => {
   const resourceCodes = strategy.resources.map((resource) => resource.resourceCode);
 
   return (
@@ -121,4 +121,4 @@ export function StrategyDetail({ strategy }: { strategy: ReportStrategy }) {
       </div>
     </div>
   );
-}
+};

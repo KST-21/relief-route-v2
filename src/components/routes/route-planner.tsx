@@ -6,7 +6,7 @@ import { Clock, Milestone, Route as RouteIcon, Signpost } from "lucide-react";
 import { NetworkGraph } from "@/components/routes/network-graph";
 import { AddRoadForm } from "@/components/routes/add-road-form";
 import { RoadsTable } from "@/components/routes/roads-table";
-import { RouteResultsTable } from "@/components/reports/route-results-table";
+import { RouteResultsTable } from "@/components/simulation/route-results-table";
 import { ReachabilityBadge, UrgencyBadge } from "@/components/shared/badges";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -18,7 +18,7 @@ import type { RoadNetwork } from "@/services/route.service";
  * (Dijkstra over the adjacency list) and passed in. Any road edit runs a
  * server action, which revalidates this page and recomputes them.
  */
-export function RoutePlanner({ network, initialShelterId }: { network: RoadNetwork; initialShelterId: string | null }) {
+export const RoutePlanner = ({ network, initialShelterId }: { network: RoadNetwork; initialShelterId: string | null }) => {
   const { analysis } = network;
   const router = useRouter();
   const pathname = usePathname();
@@ -174,4 +174,4 @@ export function RoutePlanner({ network, initialShelterId }: { network: RoadNetwo
       </Card>
     </div>
   );
-}
+};

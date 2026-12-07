@@ -8,10 +8,30 @@ import { PaginationLinks } from "@/components/history/pagination-links";
 import { RunsTable } from "@/components/history/runs-table";
 import { Button } from "@/components/ui/button";
 import { listRuns } from "@/services/simulation.service";
+import { Suspense } from "react";
+import Loading from "../loading";
 
 export const metadata: Metadata = { title: "Simulation History" };
 
-export default async function HistoryPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+const HistoryPage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) => {
+  return (
+    <Suspense fallback={<Loading />}>
+      <HistoryContent searchParams={searchParams} />
+    </Suspense>
+  );
+};
+
+export default HistoryPage;
+
+const HistoryContent = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) => {
   await connection(); // read live data at request time
   const { page } = await searchParams;
   const result = await listRuns({ page: Number(page) || 1, pageSize: 20 });
@@ -36,9 +56,14 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
       ) : (
         <>
           <RunsTable runs={result.runs} selectable />
-          <PaginationLinks basePath="/history" page={result.page} pageCount={result.pageCount} total={result.total} />
+          <PaginationLinks
+            basePath="/history"
+            page={result.page}
+            pageCount={result.pageCount}
+            total={result.total}
+          />
         </>
       )}
     </>
   );
-}
+};

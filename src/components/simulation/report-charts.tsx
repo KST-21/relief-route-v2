@@ -17,7 +17,7 @@ const strategySeries = (results: StoredStrategyResult[]): BarSeries[] =>
   }));
 
 /** Allocated quantity per resource, one bar per strategy. */
-export function ResourceAllocationChart({ results }: { results: StoredStrategyResult[] }) {
+export const ResourceAllocationChart = ({ results }: { results: StoredStrategyResult[] }) => {
   const data = results[0].resources.map((resource) => {
     const row: Record<string, string | number> = { resource: resource.resourceName };
     for (const result of results) {
@@ -34,10 +34,10 @@ export function ResourceAllocationChart({ results }: { results: StoredStrategyRe
       series={[...strategySeries(results), { key: "stock", label: "Initial stock", color: "var(--muted-foreground)" }]}
     />
   );
-}
+};
 
 /** Share of each urgency level's demand that was met. */
-export function UrgencyCoverageChart({ results }: { results: StoredStrategyResult[] }) {
+export const UrgencyCoverageChart = ({ results }: { results: StoredStrategyResult[] }) => {
   const data = URGENCY_LEVELS.filter((level) => results[0].summary.coverageByUrgency[level].requested > 0).map(
     (level) => {
       const row: Record<string, string | number> = { urgency: URGENCY_LABEL[level] };
@@ -57,10 +57,10 @@ export function UrgencyCoverageChart({ results }: { results: StoredStrategyResul
       percent
     />
   );
-}
+};
 
 /** Allocated vs unmet per shelter (stacked), for a single strategy. */
-export function ShelterOutcomeChart({ result }: { result: StoredStrategyResult }) {
+export const ShelterOutcomeChart = ({ result }: { result: StoredStrategyResult }) => {
   const data = result.shelters
     .filter((shelter) => shelter.status !== "NO_REQUEST")
     .map((shelter) => ({ shelter: shelter.shelterCode, allocated: shelter.totalAllocated, unmet: shelter.totalUnmet }));
@@ -75,4 +75,4 @@ export function ShelterOutcomeChart({ result }: { result: StoredStrategyResult }
       ]}
     />
   );
-}
+};

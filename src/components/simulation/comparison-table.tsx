@@ -49,7 +49,7 @@ const METRICS: MetricRow[] = [
   { label: "Measured algorithm time", value: (r) => r.durationMs, format: formatMs, kind: "time" },
 ];
 
-function formatDifference(metric: MetricRow, a: number, b: number) {
+const formatDifference = (metric: MetricRow, a: number, b: number) => {
   if (Number.isNaN(a) || Number.isNaN(b)) return "—";
   const diff = b - a;
   if (metric.kind === "time") return "n/a";
@@ -57,10 +57,10 @@ function formatDifference(metric: MetricRow, a: number, b: number) {
   const sign = diff > 0 ? "+" : "−";
   const magnitude = Math.abs(diff);
   return metric.kind === "ratio" ? `${sign}${(magnitude * 100).toFixed(1)} pp` : `${sign}${formatNumber(magnitude)}`;
-}
+};
 
 /** Side-by-side metrics for two strategies run on identical inputs. */
-export function ComparisonTable({
+export const ComparisonTable = ({
   results,
   labels,
   differenceLabel = "Difference (B − A)",
@@ -69,7 +69,7 @@ export function ComparisonTable({
   /** Column headers; defaults to the strategy names. */
   labels?: string[];
   differenceLabel?: string;
-}) {
+}) => {
   const [first, second] = results;
   const showDifference = results.length === 2;
   return (
@@ -109,4 +109,4 @@ export function ComparisonTable({
       </Table>
     </div>
   );
-}
+};

@@ -15,10 +15,22 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { formatNumber } from "@/lib/utils/format";
 import { analyseRoutes } from "@/lib/simulation/route-analysis";
 import { captureScenarioSnapshot } from "@/services/scenario.service";
+import { Suspense } from "react";
+import Loading from "../loading";
 
 export const metadata: Metadata = { title: "Allocation Simulator" };
 
-export default async function SimulationPage() {
+const SimulationPage = () => {
+  return (
+    <Suspense fallback={<Loading />}>
+      <SimulationPageContent />
+    </Suspense>
+  );
+};
+
+export default SimulationPage;
+
+const SimulationPageContent = async () => {
   await connection(); // read live data at request time
   const snapshot = await captureScenarioSnapshot();
   const { resources, shelters } = snapshot;
@@ -214,4 +226,4 @@ export default async function SimulationPage() {
       </div>
     </>
   );
-}
+};

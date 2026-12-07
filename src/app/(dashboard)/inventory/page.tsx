@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { AlertTriangle, Boxes, Plus } from "lucide-react";
+import { AlertTriangle, Boxes, FileUp, Plus } from "lucide-react";
+import { ExportCsvButton, ImportCsvDialog } from "@/components/inventory/import-csv-dialog";
 import { ResourceFormDialog } from "@/components/inventory/resource-form-dialog";
 import { ResourcesTable } from "@/components/inventory/resources-table";
 import { PageHeader } from "@/components/layout/page-header";
@@ -9,10 +10,22 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/utils/format";
 import { listResources } from "@/services/inventory.service";
+import { Suspense } from "react";
+import Loading from "../loading";
 
 export const metadata: Metadata = { title: "Inventory" };
 
-export default async function InventoryPage() {
+const InventoryPage = () => {
+  return (
+    <Suspense fallback={<Loading />}>
+      <InventoryPageContent />
+    </Suspense>
+  );
+};
+
+export default InventoryPage;
+
+const InventoryPageContent = async () => {
   await connection(); // read live data at request time
   const resources = await listResources();
   const insufficient = resources.filter((resource) => resource.insufficient);
@@ -32,7 +45,20 @@ export default async function InventoryPage() {
       <PageHeader
         title="Inventory"
         description="Central depot stock. Each resource has its own independent inventory: allocating water never changes food or medicine stock."
-        actions={addButton}
+        actions={
+          <>
+            <ImportCsvDialog
+              resources={resources}
+              trigger={
+                <Button variant="outline">
+                  <FileUp /> Import CSV
+                </Button>
+              }
+            />
+            {resources.length > 0 ? <ExportCsvButton /> : null}
+            {addButton}
+          </>
+        }
       />
       {insufficient.length > 0 ? (
         <Alert>
@@ -58,4 +84,4 @@ export default async function InventoryPage() {
       )}
     </>
   );
-}
+};

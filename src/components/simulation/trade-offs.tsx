@@ -3,23 +3,23 @@ import type { StoredStrategyResult } from "@/lib/simulation/types";
 import { formatNumber, formatPercent } from "@/lib/utils/format";
 import { URGENCY_LABEL, URGENCY_LEVELS } from "@/types/domain";
 
-function coverageText(result: StoredStrategyResult, level: (typeof URGENCY_LEVELS)[number]) {
+const coverageText = (result: StoredStrategyResult, level: (typeof URGENCY_LEVELS)[number]) => {
   const bucket = result.summary.coverageByUrgency[level];
   return bucket.requested === 0 ? null : bucket.allocated / bucket.requested;
-}
+};
 
 /**
  * Explains the trade-offs between the two strategies using the actual
  * numbers of this run. Observations are generated from the data; nothing
  * is assumed about which strategy is "better".
  */
-export function TradeOffs({
+export const TradeOffs = ({
   registration,
   urgency,
 }: {
   registration: StoredStrategyResult;
   urgency: StoredStrategyResult;
-}) {
+}) => {
   const observations: string[] = [];
 
   const allocatedDiff = urgency.summary.totalAllocated - registration.summary.totalAllocated;
@@ -70,18 +70,16 @@ export function TradeOffs({
       </div>
       <div className="grid gap-3 text-sm sm:grid-cols-2">
         <div className="rounded-lg border p-3">
-          <p className="mb-1 font-medium">Registration Order (FIFO)</p>
+          <p className="mb-1 font-medium">Registration Order</p>
           <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
             <li>Simple and transparent: first come, first served.</li>
-            <li>O(n) ordering with a queue.</li>
             <li>Urgent shelters that register late may receive nothing.</li>
           </ul>
         </div>
         <div className="rounded-lg border p-3">
-          <p className="mb-1 font-medium">Urgency First (sorted)</p>
+          <p className="mb-1 font-medium">Urgency First</p>
           <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
             <li>Protects the most urgent shelters first.</li>
-            <li>O(n log n) ordering with merge sort.</li>
             <li>Low-urgency shelters can be starved regardless of when they registered.</li>
           </ul>
         </div>
@@ -92,4 +90,4 @@ export function TradeOffs({
       </div>
     </div>
   );
-}
+};

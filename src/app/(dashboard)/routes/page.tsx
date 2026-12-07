@@ -7,10 +7,22 @@ import { RoutePlanner } from "@/components/routes/route-planner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { getRoadNetwork } from "@/services/route.service";
+import { Suspense } from "react";
+import Loading from "../loading";
 
 export const metadata: Metadata = { title: "Route Planner" };
 
-export default async function RoutesPage({ searchParams }: { searchParams: Promise<{ shelter?: string }> }) {
+const RoutesPage = ({ searchParams }: { searchParams: Promise<{ shelter?: string }> }) => {
+  return (
+    <Suspense fallback={<Loading />}>
+      <RoutesPageContent searchParams={searchParams} />
+    </Suspense>
+  );
+};
+
+export default RoutesPage;
+
+const RoutesPageContent = async ({ searchParams }: { searchParams: Promise<{ shelter?: string }> }) => {
   await connection(); // read live data at request time
   const [{ shelter }, network] = await Promise.all([searchParams, getRoadNetwork()]);
 
@@ -36,4 +48,4 @@ export default async function RoutesPage({ searchParams }: { searchParams: Promi
       )}
     </>
   );
-}
+};
